@@ -1,0 +1,8 @@
+﻿# Ignore the cafe SOP PDF
+*.pdf
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
