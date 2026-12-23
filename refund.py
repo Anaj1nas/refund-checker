@@ -12,11 +12,11 @@ SOP rules (summary):
   1. A refund is allowed only within 7 days of purchase.
   2. The customer must show the bill.
   3. Food or drink that has been opened gets no refund.
-  4. Refunds above ₹1,500 need manager approval.
+  4. Refunds above ₹500 need manager approval.
 
 Decision:
   - If any of rules 1 to 3 fails: Reject.
-  - If rules 1 to 3 pass and the amount is above ₹1,500: Ask manager.
+  - If rules 1 to 3 pass and the amount is above ₹500: Ask manager.
   - Otherwise: Approve.
   - Refunds are paid back the same way the customer paid (cash or UPI).
 
@@ -43,7 +43,7 @@ from typing import Any
 
 # SOP constants
 MAX_DAYS = 7  # "within 7 days of purchase" => days_since_purchase <= 7
-MANAGER_APPROVAL_THRESHOLD = 1500  # "above ₹1,500" => amount > 1500
+MANAGER_APPROVAL_THRESHOLD = 500  # "above ₹500" => amount > 500
 VALID_PAYMENT_METHODS = {"cash", "upi"}
 
 
@@ -218,7 +218,7 @@ def decide_refund(
             "message": message,
         }
 
-    # Rules 1-3 passed. Rule 4: above ₹1,500 needs manager approval.
+    # Rules 1-3 passed. Rule 4: above ₹500 needs manager approval.
     if amount > MANAGER_APPROVAL_THRESHOLD:
         decision = "ASK_MANAGER"
         reason = (

@@ -1,7 +1,22 @@
-﻿# Ignore the cafe SOP PDF
+# Dependencies and build output
+node_modules/
+dist/
+
+# Secrets - never commit
+.env
+.env.*
+!.env.example
+
+# Original SOP PDF - keep it local/private
 *.pdf
 
-# Python
+# Logs, local databases and conversation artifacts
+*.log
+conversations/
+conversation-*.json
+coverage/
+
+# Python caches (legacy refund.py)
 __pycache__/
 *.pyc
 .venv/

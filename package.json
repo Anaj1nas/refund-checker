@@ -1,0 +1,26 @@
+{
+  "name": "chai-corner-refund-chatbot",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Terminal AI refund assistant with genuine SSE streaming, grounded in the Cafe Refund SOP.",
+  "scripts": {
+    "start": "tsx src/index.tsx",
+    "test": "tsx --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "dotenv": "^16.4.7",
+    "ink": "^5.2.0",
+    "ink-text-input": "^6.0.0",
+    "pdf-parse": "^1.1.1",
+    "react": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/react": "^18.3.18",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}

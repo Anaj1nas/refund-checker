@@ -1,4 +1,10 @@
-# AGENTS.md — `refund.py`
+# AGENTS.md — `refund.py` (legacy notes)
+
+> **Update (2026-12-21):** This repository has been upgraded into a Node.js / React Ink
+> AI assistant with genuine SSE streaming. The current instruction set is `CLAUDE.md`.
+> The actual SOP PDF says the manager-approval threshold is **₹500**, not ₹1,500;
+> `refund.py` has been corrected accordingly. Where older text below says ₹1,500,
+> read ₹500. The PDF remains the source of truth.
 
 ## Project overview
 - **Project:** Chai Corner Café — Customer Refund Decision Tool
