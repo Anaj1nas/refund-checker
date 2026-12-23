@@ -10,6 +10,7 @@ import { isTone, type Tone } from "../prompt.js";
 import { extractFacts } from "../rules.js";
 import { processDecisionEmail } from "./email.js";
 import { appendHistory, clearSession, getSession, type HistoryEntry } from "./session.js";
+import { logAction, logDecision } from "./log.js";
 import type { GeminiStreamer } from "./gemini.js";
 
 const REQUEST_TIMEOUT_MS = 60_000;
@@ -127,6 +128,7 @@ export function createServer(options: ServerOptions): http.Server {
           return;
         }
         clearSession(body.sessionId);
+        logAction({ sessionId: body.sessionId, action: "session_cleared", outcome: "success" });
         res.writeHead(200, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
         res.end(JSON.stringify({ ok: true }));
       } catch {
@@ -163,10 +165,27 @@ export function createServer(options: ServerOptions): http.Server {
           reasons: pending.reasons,
         });
         if (!outcome.ok) {
+          logAction({
+            sessionId,
+            action: "email_send",
+            outcome: "failure",
+            decision: pending.decision,
+            email,
+            error: outcome.error,
+          });
           res.writeHead(502, { "Content-Type": "application/json; charset=utf-8" });
           res.end(JSON.stringify({ ok: false, error: outcome.error }));
           return;
         }
+        logAction({
+          sessionId,
+          action: "email_send",
+          outcome: "success",
+          decision: pending.decision,
+          email,
+          sentTo: outcome.sentTo,
+          message: outcome.message,
+        });
         session.pendingDecision = undefined;
         res.writeHead(200, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
         res.end(JSON.stringify({ ok: true, message: outcome.message, sentTo: outcome.sentTo }));
@@ -301,6 +320,23 @@ export function createServer(options: ServerOptions): http.Server {
             ? { decision, reasons, createdAt: Date.now() }
             : undefined;
         appendHistory(session, message, finalText);
+        logDecision({
+          sessionId,
+          decision,
+          reasons,
+          facts: session.facts,
+          tone,
+          source: "chat",
+        });
+        if (decision === "APPROVE" || decision === "ASK_MANAGER") {
+          logAction({
+            sessionId,
+            action: "decision_requires_email",
+            outcome: "success",
+            decision,
+            message: "Awaiting customer email for notification/escalation.",
+          });
+        }
         sendEvent(res, "done", {
           text: displayText,
           tone,

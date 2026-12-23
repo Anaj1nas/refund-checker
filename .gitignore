@@ -21,3 +21,6 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+# Refund decision/action logs (may contain customer PII)
+logs/*.txt
+!logs/.gitkeep

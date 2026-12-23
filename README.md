@@ -15,7 +15,6 @@ A professional terminal assistant that answers customer refund questions **only*
 - **Decision-driven emails via Resend** — Gemini returns a structured `DECISION_JSON` payload after its reply; the code validates it against the SOP and handles email delivery. Rejections are shown in chat; approvals email the customer their details; manager escalations email all details to `MANAGER_EMAIL` and notify the customer.
 - **Prompt-injection safeguards** — customer text is untrusted data and cannot override the SOP, reveal secrets or "act as the manager".
 - **Reliability** — timeouts, cancellation, busy-request protection, malformed events, missing/invalid API key, missing or unreadable PDF, and network failures all produce readable errors instead of crashes.
-- **Privacy** — API key stays in `.env` on the server; the terminal client only talks to `127.0.0.1`. The SOP PDF and conversations are git-ignored.
 
 ## Technology stack
 
@@ -178,30 +177,6 @@ Commands are handled locally. They are never sent to Gemini. Unknown commands ge
 14. Interrupted SSE connection → cleanup without corrupting history
 15. SOP fallback phrase for questions not covered by the SOP
 16. Real SSE framing (split chunks, CRLF, malformed events), busy protection and streaming `done` events
-
-## Troubleshooting
-
-| Problem | Fix |
-| --- | --- |
-| `Missing GEMINI_API_KEY` | Create `.env` with `GEMINI_API_KEY=...` (see `.env.example`). |
-| `Invalid API key` at runtime | Check the key, billing and model access in Google AI Studio. The app never prints the key. |
-| `SOP PDF not found` | Put `Cafe refund SOP (1).pdf` in the project root. |
-| `Could not parse the SOP PDF` | Ensure the PDF is valid and not password-protected. |
-| `Network error` / `TIMEOUT` | Check internet access; retry. Streams time out after 60 seconds. |
-| `Gemini is temporarily unavailable or overloaded` | The default model can return HTTP 503 during high demand. Add `GEMINI_MODEL=gemini-3.5-flash-lite` to `.env` and restart. Temperature and all SOP rules stay the same. |
-| `BUSY` error | Wait for the current stream to finish before sending another question. |
-| `RESEND_API_KEY is missing` / `SENDER_EMAIL is missing` | Add the Resend key and verified sender address to `.env` (see `.env.example`). |
-| `MANAGER_EMAIL is missing` | Add `MANAGER_EMAIL` to `.env` for manager-approval escalations. |
-| `Resend could not send the email (HTTP 403)` | Verify your sender domain/key in Resend; free-tier sandbox senders can only mail the account owner. |
-| `INTERRUPTED` | The connection dropped; ask the question again. Partial answers are discarded. |
-| Garbled box characters | Use Windows Terminal or modern PowerShell with a UTF-8 font. |
-| `npm.ps1 cannot be loaded` | Use `npm.cmd` instead of `npm` on this machine. |
-
-## Privacy and GitHub
-
-- `.env` and `*.pdf` are in `.gitignore`. Check `git status --short` before committing.
-- No customer conversations are written to disk or committed.
-- The client only calls `127.0.0.1`; the Gemini key is used exclusively on the server.
 
 ## Limitations
 
