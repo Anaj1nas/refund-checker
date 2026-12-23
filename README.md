@@ -54,28 +54,6 @@ refund-checker/
 └── README.md
 ```
 
-## Installation
-
-```powershell
-npm.cmd install
-```
-
-Copy `.env.example` to `.env` and add your key:
-
-```powershell
-Copy-Item .env.example .env
-notepad .env
-```
-
-```dotenv
-GEMINI_API_KEY=your_real_key_here
-RESEND_API_KEY=re_your_real_key_here
-SENDER_EMAIL=your_verified_sender@example.com
-MANAGER_EMAIL=manager@example.com
-```
-
-`SENDER_MAIL` is accepted as an alias for `SENDER_EMAIL`. Keep the `Cafe refund SOP (1).pdf` file in the project root. Both `.env` and the PDF are never committed.
-
 ## Running
 
 ```powershell
