@@ -178,6 +178,10 @@ Commands are handled locally. They are never sent to Gemini. Unknown commands ge
 15. SOP fallback phrase for questions not covered by the SOP
 16. Real SSE framing (split chunks, CRLF, malformed events), busy protection and streaming `done` events
 
+## Logs
+
+The server records refund decisions and actions in local per-date files under `logs/YYYY-MM-DD.txt` (one file per date). These logs may contain customer/refund details and are confidential, so log data is never committed to git. Only `logs/.gitkeep` is tracked to keep the folder; `logs/*.txt` is ignored by `.gitignore`.
+
 ## Limitations
 
 - The assistant gives **recommendations**, not completed refunds. It never moves money.
